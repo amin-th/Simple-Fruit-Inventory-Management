@@ -8,13 +8,11 @@ class FruitRepository:
     def __init__(self):
         self.db = session_local()
 
-    def get_all_fruits(self, search: str = None, category: str = None):
+    def get_all_fruits(self, search: str = None):
         query = self.db.query(Fruits)
         if search:
             like = f"%{search}%"
             query = query.filter(or_(Fruits.name.ilike(like), Fruits.sku.ilike(like)))
-        if category:
-            query = query.filter(Fruits.category == category)
         return query.order_by(Fruits.name).all()
 
     def get_fruit_by_sku(self, sku: str):

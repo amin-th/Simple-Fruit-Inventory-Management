@@ -58,11 +58,9 @@ class FruitService:
             raise HTTPException(status_code=404, detail=f"No fruit found with SKU {sku}")
         return fruit
 
-    def get_fruits(self, search: str = None, category: str = None, status: str = None):
-        fruits = self.fruit_repository.get_all_fruits(search, category)
+    def get_fruits(self, search: str = None):
+        fruits = self.fruit_repository.get_all_fruits(search)
         items = [self.make_response(fruit) for fruit in fruits]
-        if status:
-            items = [i for i in items if i.status.lower() == status.lower()]
         return items
 
     def get_fruit(self, sku: str):
